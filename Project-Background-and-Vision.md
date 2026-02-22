@@ -12,13 +12,37 @@ The OG–CLEWS framework expands both models into a single integrated assessment
 
 The enhancements developed through this project will be implemented in more than 10 target countries under an ongoing USD 2 million [Peace and Development Trust Fund](https://www.un.org/en/unpdf) programme, through the through the United Nations [Regular Programme for Technical Cooperation](https://unstats.un.org/capacity-development/activities/rptc.cshtml), as well as through the [Development Account 19th Tranche](https://da.desa.un.org/), ensuring that the results of this work will have real-world impact beyond the GSoC through 2030, helping more countries worldwide achieve their Sustainable Development Goals.
 
+## Repository Boundary (Important)
+
+`MUIOGO` is a downstream project that currently starts from a MUIO baseline.
+Implementation for this project (issues, branches, and pull requests) is managed in:
+- https://github.com/EAPD-DRB/MUIOGO
+
+Upstream collaboration with `OSeMOSYS/MUIO` is welcome, but delivery in
+`MUIOGO` cannot depend on upstream timelines or releases.
+
 ## Expected Outcomes
-By the end of the GSoC period, contributors will deliver a platform-independent application that supports the standalone execution of the OG-Core and CLEWS/OSeMOSYS models, as well as the integrated OG–CLEWS model. The work centers on extending https://github.com/OSeMOSYS/MUIO (the existing UI for CLEWS) into a unified tool that manages data and scenarios, orchestrates model runs, and presents outputs from both systems.
+By the end of the GSoC period, contributors will deliver a maintainable,
+platform-independent application in `MUIOGO` that supports:
+- standalone execution of CLEWS/OSeMOSYS,
+- standalone execution of OG-Core,
+- integrated OG–CLEWS workflows.
 
-1. **Cross-platform MUIO**: Contributors will refactor and package MUIO so it runs on multiple operating systems beyond Windows, namely MacOS and Linux, preserving all existing functionality. The source code can be found at: https://github.com/OSeMOSYS/MUIO/releases
+`MUIOGO` currently starts from a direct-copy baseline of MUIO, but all project
+delivery and review happen in this repository.
 
-2. **OG-Core module in MUIO**: Contributors will implement an OG-Core module within MUIO, extending the user interface so that it provides the same features currently available for CLEWS. This includes data input, creating and managing OG scenarios, configuring run settings, launching runs, capturing logs and run metadata, presenting results through interactive graphs, and organizing outputs in a standardized results structure. The user interface will allow users to select whether to run CLEWS or OG within MUIO.
+1. **Cross-platform MUIOGO baseline**: Contributors will refactor and package
+   the current baseline so it runs on Windows, macOS, and Linux while
+   preserving existing core functionality.
 
-3. **OG–CLEWS coupled module**: Contributors will implement a module in MUIO that can execute coupled-model workflows. In coupled mode, MUIO will run one model, apply a provided data exchange pipeline to transform outputs into inputs for the other model, then run the second model. The module will support initially one-way coupling (from CLEWS to OG-Core and vice versa). MUIO will store intermediate exchange files, final outputs and full logs, and will include validation checks that confirm required inputs exist at each step. The user interface will then allow users to select CLEWS only, OG only, or coupled mode. In coupled mode, users will be able to choose linked scenarios, set coupling options (CLEWS to OG or vice versa), run the workflow, monitor progress, and browse outputs for each stage of the coupled execution. The interface will prioritize usability for non-technical users through sensible defaults, guardrails, and informative error messages.
+2. **OG-Core module in MUIOGO**: Contributors will implement OG-Core support in
+   the MUIOGO workflow, including scenario/data management, run controls, logs,
+   and results handling.
 
-4. **OG–CLEWS converging module**: Contributors will expand the coupled module into iterative runs, so that users can launch a simulation that will run the models consecutively (run CLEWS, then feed its outputs into OG-Core and run it, then feed its outputs into CLEWS and run it, etc.) until the simulation converges into a solution (i.e., the results remain approximately the same). The user interface will allow users to select CLEWS only, OG only, coupled mode, or converging mode.
+3. **OG–CLEWS coupled module in MUIOGO**: Contributors will implement one-way
+   coupled workflows (CLEWS to OG and OG to CLEWS), including data exchange
+   steps, intermediate artifacts, and validation checks.
+
+4. **OG–CLEWS converging workflow in MUIOGO**: Contributors will extend coupled
+   execution to iterative runs until convergence criteria are met, with clear
+   run controls and user-facing outputs.
